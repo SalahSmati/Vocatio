@@ -24,7 +24,7 @@ export default function HomePage() {
         priority
       />
 
-      <IconRow heading="VOCATIO – Für wen wir da sind" items={home.iconRow.items} />
+      <IconRow heading={home.iconRow.heading} items={home.iconRow.items} />
 
       <Section>
         <div className="mx-auto max-w-3xl">

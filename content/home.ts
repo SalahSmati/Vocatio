@@ -16,6 +16,7 @@ export const home = {
     imageAlt: "Porträt von Michael Franke vor einer Pflanze – Platzhalterbild",
   },
   iconRow: {
+    heading: "Für Unternehmen, Für Privatpersonen, Personalvermittlung",
     items: [
       {
         icon: Briefcase,

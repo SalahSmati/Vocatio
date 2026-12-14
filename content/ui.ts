@@ -15,5 +15,6 @@ export const ui = {
     privacyBefore: "Ich habe die ",
     privacyLink: "Datenschutzerklärung",
     privacyAfter: " zur Kenntnis genommen.",
+    sending: "Wird gesendet …",
   },
 } as const;

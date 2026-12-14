@@ -1,6 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useActionState, useState } from "react";
+import { submitContactForm } from "@/app/kontakt/actions";
+import { initialContactFormState } from "@/lib/contact";
 import { ui } from "@/content/ui";
 
 type ContactFormProps = {
@@ -10,26 +12,58 @@ type ContactFormProps = {
 };
 
 export function ContactForm({ submitLabel, interestOptions, privacyHref }: ContactFormProps) {
-  const [interest, setInterest] = useState<string>(interestOptions[0] ?? "");
+  const [state, formAction, pending] = useActionState(submitContactForm, initialContactFormState);
+  const [interest, setInterest] = useState<string>(state.values?.interest ?? interestOptions[0] ?? "");
+  const errors = state.errors ?? {};
 
   return (
-    <form className="card space-y-6" action="#" method="post">
+    <form action={formAction} className="card space-y-6" noValidate>
       <div>
         <label htmlFor="name" className="block text-sm font-medium text-navy">{ui.form.name}</label>
-        <input id="name" name="name" required className="mt-2 w-full rounded-md border border-line bg-white px-4 py-3" />
+        <input
+          id="name"
+          name="name"
+          required
+          defaultValue={state.values?.name}
+          aria-invalid={Boolean(errors.name)}
+          aria-describedby={errors.name ? "name-error" : undefined}
+          className="mt-2 w-full rounded-md border border-line bg-white px-4 py-3"
+        />
+        {errors.name ? <p id="name-error" role="alert" className="mt-1 text-sm text-red-700">{errors.name}</p> : null}
       </div>
       <div>
         <label htmlFor="company" className="block text-sm font-medium text-navy">{ui.form.company}</label>
-        <input id="company" name="company" className="mt-2 w-full rounded-md border border-line bg-white px-4 py-3" />
+        <input
+          id="company"
+          name="company"
+          defaultValue={state.values?.company}
+          className="mt-2 w-full rounded-md border border-line bg-white px-4 py-3"
+        />
       </div>
       <div className="grid gap-6 sm:grid-cols-2">
         <div>
           <label htmlFor="email" className="block text-sm font-medium text-navy">{ui.form.email}</label>
-          <input id="email" name="email" type="email" required className="mt-2 w-full rounded-md border border-line bg-white px-4 py-3" />
+          <input
+            id="email"
+            name="email"
+            type="email"
+            required
+            defaultValue={state.values?.email}
+            aria-invalid={Boolean(errors.email)}
+            aria-describedby={errors.email ? "email-error" : undefined}
+            className="mt-2 w-full rounded-md border border-line bg-white px-4 py-3"
+          />
+          {errors.email ? <p id="email-error" role="alert" className="mt-1 text-sm text-red-700">{errors.email}</p> : null}
         </div>
         <div>
           <label htmlFor="phone" className="block text-sm font-medium text-navy">{ui.form.phone}</label>
-          <input id="phone" name="phone" type="tel" className="mt-2 w-full rounded-md border border-line bg-white px-4 py-3" />
+          <input
+            id="phone"
+            name="phone"
+            type="tel"
+            defaultValue={state.values?.phone}
+            className="mt-2 w-full rounded-md border border-line bg-white px-4 py-3"
+          />
         </div>
       </div>
       <div>
@@ -40,26 +74,64 @@ export function ContactForm({ submitLabel, interestOptions, privacyHref }: Conta
           required
           value={interest}
           onChange={(event) => setInterest(event.target.value)}
+          aria-invalid={Boolean(errors.interest)}
+          aria-describedby={errors.interest ? "interest-error" : undefined}
           className="mt-2 w-full rounded-md border border-line bg-white px-4 py-3"
         >
           {interestOptions.map((option) => (
             <option key={option} value={option}>{option}</option>
           ))}
         </select>
+        {errors.interest ? <p id="interest-error" role="alert" className="mt-1 text-sm text-red-700">{errors.interest}</p> : null}
       </div>
       <div>
         <label htmlFor="message" className="block text-sm font-medium text-navy">{ui.form.message}</label>
-        <textarea id="message" name="message" required rows={6} className="mt-2 w-full rounded-md border border-line bg-white px-4 py-3" />
+        <textarea
+          id="message"
+          name="message"
+          required
+          rows={6}
+          defaultValue={state.values?.message}
+          aria-invalid={Boolean(errors.message)}
+          aria-describedby={errors.message ? "message-error" : undefined}
+          className="mt-2 w-full rounded-md border border-line bg-white px-4 py-3"
+        />
+        {errors.message ? <p id="message-error" role="alert" className="mt-1 text-sm text-red-700">{errors.message}</p> : null}
+      </div>
+      <div className="hidden" aria-hidden="true">
+        <label htmlFor="website">Website</label>
+        <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" />
       </div>
       <div className="flex items-start gap-3">
-        <input id="privacy" name="privacy" type="checkbox" required className="mt-1 h-5 w-5 accent-gold" />
+        <input
+          id="privacy"
+          name="privacy"
+          type="checkbox"
+          value="on"
+          required
+          defaultChecked={state.values ? true : false}
+          aria-invalid={Boolean(errors.privacy)}
+          aria-describedby={errors.privacy ? "privacy-error" : undefined}
+          className="mt-1 h-5 w-5 accent-gold"
+        />
         <label htmlFor="privacy" className="text-sm text-muted">
           {ui.form.privacyBefore}
           <a href={privacyHref} className="text-navy underline decoration-gold">{ui.form.privacyLink}</a>
           {ui.form.privacyAfter}
         </label>
       </div>
-      <button type="submit" className="btn-primary w-full sm:w-auto">{submitLabel}</button>
+      {errors.privacy ? <p id="privacy-error" role="alert" className="text-sm text-red-700">{errors.privacy}</p> : null}
+
+      {state.message ? (
+        <p role="status" aria-live="polite" className={state.status === "success" ? "font-medium text-navy" : "font-medium text-red-700"}>
+          {state.message}
+        </p>
+      ) : null}
+      {pending ? <p role="status" aria-live="polite" className="text-muted">{ui.form.sending}</p> : null}
+
+      <button type="submit" className="btn-primary w-full sm:w-auto" disabled={pending}>
+        {pending ? ui.form.sending : submitLabel}
+      </button>
     </form>
   );
 }

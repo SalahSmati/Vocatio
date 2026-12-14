@@ -5,11 +5,11 @@ type AccordionItem = {
 
 type AccordionGroup = {
   title: string;
-  items: AccordionItem[];
+  items: readonly AccordionItem[];
 };
 
 type AccordionProps = {
-  groups: AccordionGroup[];
+  groups: readonly AccordionGroup[];
 };
 
 export function Accordion({ groups }: AccordionProps) {

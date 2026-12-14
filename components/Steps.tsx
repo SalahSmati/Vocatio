@@ -4,7 +4,7 @@ type StepItem = {
 };
 
 type StepsProps = {
-  steps: StepItem[];
+  steps: readonly StepItem[];
   orientation?: "vertical" | "horizontal";
 };
 
