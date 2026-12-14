@@ -10,7 +10,7 @@ export type IconRowItem = {
 
 type IconRowProps = {
   heading?: string;
-  items: IconRowItem[];
+  items: readonly IconRowItem[];
 };
 
 const lgCols: Record<number, string> = {

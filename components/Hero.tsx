@@ -12,7 +12,7 @@ type HeroProps = {
   title: string;
   subline: string;
   intro: string;
-  actions: HeroAction[];
+  actions: readonly HeroAction[];
   imageSrc: string;
   imageAlt: string;
   priority?: boolean;
