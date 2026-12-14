@@ -1,6 +1,9 @@
 ﻿import type { Metadata } from "next";
 import { Inter, Montserrat } from "next/font/google";
 import "./globals.css";
+import { Header } from "@/components/Header";
+import { Footer } from "@/components/Footer";
+import { ui } from "@/content/ui";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -36,12 +39,14 @@ export default function RootLayout({
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-white focus:px-4 focus:py-2 focus:text-navy"
         >
-          Zum Inhalt springen
+          {ui.skipLink}
         </a>
         <div className="flex min-h-screen flex-col">
+          <Header />
           <main id="main-content" className="flex-1">
             {children}
           </main>
+          <Footer />
         </div>
       </body>
     </html>
