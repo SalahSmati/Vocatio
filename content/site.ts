@@ -6,7 +6,7 @@ export const site = {
   claimBox: "Die richtigen Menschen. Für Ihren Erfolg.",
   description:
     "VOCATIO unterstützt Unternehmen bei Personalgewinnung und Unternehmenskommunikation und begleitet Privatpersonen bei Bewerbungen und beruflicher Entwicklung.",
-  url: "https://www.vocatio.de",
+  url: "https://vocatio.smatisalah.pro",
 } as const;
 
 export const placeholders = {

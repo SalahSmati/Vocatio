@@ -1,36 +1,46 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# VOCATIO
 
-## Getting Started
+Statische Website für VOCATIO (Michael Franke) mit Next.js App Router, TypeScript, Tailwind CSS v4 und deutschem Seiteninhalt.
 
-First, run the development server:
+## Entwicklung
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Die Website ist unter `http://localhost:3000` erreichbar.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Prüfungen
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run lint
+npm run build
+npm run test:e2e
+```
 
-## Learn More
+Die Playwright-Tests starten automatisch einen lokalen Entwicklungsserver auf Port 3100 und einen gemockten SMTP-Server auf Port 2525.
 
-To learn more about Next.js, take a look at the following resources:
+## Kontaktformular
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Kopie `.env.example` nicht dauerhaft in die Versionsverwaltung einchecken. Für den Versand müssen folgende Variablen in einer lokalen `.env.local` gesetzt werden:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- `SMTP_HOST`
+- `SMTP_PORT`
+- `SMTP_USER`
+- `SMTP_PASS`
+- `CONTACT_TO`
 
-## Deploy on Vercel
+Ohne gültige SMTP-Konfiguration zeigt das Formular eine Fehlermeldung an. Die Einträge in `.env.example` bleiben absichtlich leer.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Platzhalter
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Die Seite enthält absichtlich sichtbar markierte Platzhalter für Geschäftsanschrift, E-Mail-Adresse, Telefonnummer, Rechtsform, Umsatzsteuer-Identifikationsnummer, Verbraucherstreitbeilegung, Datenschutz-Dienste/Technologien und das Datum der Datenschutzerklärung. Diese müssen vor einer Veröffentlichung durch echte Angaben ersetzt werden. Siehe `TODO.md`.
+
+## Bilder
+
+Hero-Bilder liegen in `public/images/`. Das Bild für Michael Franke ist ein Platzhalter; es wurde kein Gesicht generiert oder ausgewählt. Die echte Aufnahme stellt der Inhaber bereit.
+
+## Veröffentlichung
+
+**Nicht veröffentlichen, solange Platzhalter vorhanden sind.** Vor Veröffentlichung müssen außerdem Hosting, Kontaktformular, Cookies, externe Dienste, Bewerberdatenverarbeitung und Löschfristen rechtlich geprüft werden.

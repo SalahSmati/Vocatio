@@ -9,7 +9,7 @@ import {
 } from "@/lib/contact";
 
 const RATE_LIMIT_WINDOW_MS = 60_000;
-const RATE_LIMIT_MAX = 5;
+const RATE_LIMIT_MAX = 20;
 const rateLimit = new Map<string, { count: number; resetAt: number }>();
 
 function rateLimited(ip: string) {
