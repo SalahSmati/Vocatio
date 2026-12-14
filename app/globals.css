@@ -1,26 +1,37 @@
-@import "tailwindcss";
+﻿@import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-navy: #092751;
+  --color-navy-700: #14386b;
+  --color-gold: #db9f21;
+  --color-gold-600: #b98316;
+  --color-ink: #1f2937;
+  --color-muted: #5b6472;
+  --color-surface: #f5f7fa;
+  --color-line: #e3e7ee;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-heading: var(--font-montserrat), system-ui, sans-serif;
+  --radius-card: 0.75rem;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-white font-sans text-ink antialiased; }
+  h1, h2, h3 { @apply font-heading text-navy text-balance; }
+  h1 { font-size: clamp(2rem, 1.4rem + 2.5vw, 3.25rem); line-height: 1.15; font-weight: 700; }
+  h2 { font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.125rem); line-height: 1.25; font-weight: 700; }
+  h3 { font-size: 1.25rem; line-height: 1.35; font-weight: 600; }
+  p, li { line-height: 1.7; }
+  :focus-visible { outline: 3px solid var(--color-gold); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  .container-page { @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8; }
+  .section { @apply py-14 lg:py-20; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 font-semibold transition-colors; }
+  .btn-primary { @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 font-semibold transition-colors bg-gold text-navy hover:bg-gold-600; }
+  .btn-secondary { @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 font-semibold transition-colors border border-line bg-white text-navy hover:bg-surface; }
+  .card { @apply rounded-[var(--radius-card)] border border-line bg-white p-6; }
+  .claim { @apply rounded-[var(--radius-card)] border-l-4 border-gold bg-surface p-6 font-heading text-lg font-semibold text-navy; }
 }
