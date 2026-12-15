@@ -2,6 +2,7 @@
 
 Website für VOCATIO (Michael Franke) mit Next.js App Router, TypeScript und Tailwind CSS v4 – vollständig auf Deutsch und Englisch, gemäß `docs/Bewerberprojekt_VOCATIO_Vollstaendiger_Internetauftritt.pdf`.
 
+**Live:** https://vocatio.smatisalah.pro · **Übergabe / Go-live:** [docs/HANDOVER.md](docs/HANDOVER.md)
 
 ## Entwicklung
 
@@ -79,4 +80,4 @@ Läuft auf jedem Node.js-Hosting (Node 20+) oder auf Vercel. Umgebungsvariablen 
 - `content/` – Seitentexte je Sprache (`<seite>/de.ts`, `en.ts`), gemeinsame Texte, `business.ts` für Inhaberdaten
 - `lib/` – i18n und Sprachauswahl, Kontaktformular (`contact.ts` clientseitig, `contact-schema.ts` nur Server), Rate-Limit, Platzhalter
 - `tests/` – Playwright-Tests (Routen, Navigation, Kontaktformular mit Mock-SMTP), `tests/unit/` – Vitest
-- `docs/` – Briefing (PDF), Übergabe, Aufgaben- und Review-Dokumente
+- `docs/` – Briefing (PDF) und Übergabeanleitung (`HANDOVER.md`)
