@@ -3,7 +3,7 @@
 import { useActionState, useState } from "react";
 import Link from "next/link";
 import { submitContactForm } from "@/app/[lang]/kontakt/actions";
-import { initialContactFormState } from "@/lib/contact";
+import { contactLimits, initialContactFormState } from "@/lib/contact";
 import { ui as uiText } from "@/content/ui";
 import { contactInterestOptions } from "@/content/site";
 import { localizeHref, type Locale } from "@/lib/i18n";
@@ -29,6 +29,7 @@ export function ContactForm({ lang, submitLabel }: ContactFormProps) {
         <input
           id="name"
           name="name"
+          maxLength={contactLimits.name}
           required
           defaultValue={state.values?.name}
           aria-invalid={Boolean(errors.name)}
@@ -42,6 +43,7 @@ export function ContactForm({ lang, submitLabel }: ContactFormProps) {
         <input
           id="company"
           name="company"
+          maxLength={contactLimits.company}
           defaultValue={state.values?.company}
           className="mt-2 w-full rounded-md border border-line bg-white px-4 py-3"
         />
@@ -52,6 +54,7 @@ export function ContactForm({ lang, submitLabel }: ContactFormProps) {
           <input
             id="email"
             name="email"
+            maxLength={contactLimits.email}
             type="email"
             required
             defaultValue={state.values?.email}
@@ -66,6 +69,7 @@ export function ContactForm({ lang, submitLabel }: ContactFormProps) {
           <input
             id="phone"
             name="phone"
+            maxLength={contactLimits.phone}
             type="tel"
             defaultValue={state.values?.phone}
             className="mt-2 w-full rounded-md border border-line bg-white px-4 py-3"
@@ -95,6 +99,7 @@ export function ContactForm({ lang, submitLabel }: ContactFormProps) {
         <textarea
           id="message"
           name="message"
+          maxLength={contactLimits.message}
           required
           rows={6}
           defaultValue={state.values?.message}

@@ -3,24 +3,13 @@
 import { headers } from "next/headers";
 import nodemailer from "nodemailer";
 import { contactInterestOptions } from "@/content/site";
-import { contactMessages, getContactSchema, initialContactFormState, type ContactFormState } from "@/lib/contact";
+import { contactMessages, initialContactFormState, type ContactFormState } from "@/lib/contact";
+import { getContactSchema } from "@/lib/contact-schema";
+import { clientIp, createMemoryRateLimiter } from "@/lib/rate-limit";
 import { defaultLocale, isLocale } from "@/lib/i18n";
 
-const RATE_LIMIT_WINDOW_MS = 60_000;
-const RATE_LIMIT_MAX = 20;
-const rateLimit = new Map<string, { count: number; resetAt: number }>();
-
-function rateLimited(ip: string) {
-  const now = Date.now();
-  const entry = rateLimit.get(ip);
-  if (!entry || entry.resetAt <= now) {
-    rateLimit.set(ip, { count: 1, resetAt: now + RATE_LIMIT_WINDOW_MS });
-    return false;
-  }
-  if (entry.count >= RATE_LIMIT_MAX) return true;
-  entry.count += 1;
-  return false;
-}
+// 5 sent messages per IP per 10 minutes. See lib/rate-limit.ts for multi-instance hosting.
+const limiter = createMemoryRateLimiter({ max: 5, windowMs: 10 * 60_000 });
 
 export async function submitContactForm(
   _previousState: ContactFormState,
@@ -51,14 +40,7 @@ export async function submitContactForm(
   };
 
   const headersList = await headers();
-  const ip =
-    headersList.get("x-forwarded-for")?.split(",")[0]?.trim() ||
-    headersList.get("x-real-ip") ||
-    "unknown";
-
-  if (rateLimited(ip)) {
-    return { status: "error", message: m.rateLimited, values };
-  }
+  const ip = clientIp(headersList);
 
   if (raw.website) {
     return initialContactFormState;
@@ -74,7 +56,12 @@ export async function submitContactForm(
     return { status: "error", message: m.invalid, errors, values };
   }
 
-  const { SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, CONTACT_TO } = process.env;
+  // Only valid submissions count towards the limit, so typos never lock a visitor out.
+  if (limiter.hit(ip)) {
+    return { status: "error", message: m.rateLimited, values };
+  }
+
+  const { SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, SMTP_FROM, CONTACT_TO } = process.env;
 
   if (!SMTP_HOST || !SMTP_PORT || !SMTP_USER || !SMTP_PASS || !CONTACT_TO) {
     return { status: "error", message: m.unavailable, values };
@@ -105,7 +92,8 @@ export async function submitContactForm(
     });
 
     await transport.sendMail({
-      from: SMTP_USER,
+      // Some providers use a login name that is not an address; SMTP_FROM covers that case.
+      from: SMTP_FROM || SMTP_USER,
       to: CONTACT_TO,
       replyTo: email,
       subject: `Kontaktformular: ${interestDe}`,

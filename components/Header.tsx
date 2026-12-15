@@ -22,7 +22,7 @@ function Logo({ lang }: { lang: Locale }) {
         width={2339}
         height={552}
         priority
-        className="hidden h-11 w-auto sm:block"
+        className="hidden h-10 w-auto sm:block xl:h-11"
       />
     </Link>
   );
@@ -31,7 +31,7 @@ function Logo({ lang }: { lang: Locale }) {
 export function Header({ lang }: { lang: Locale }) {
   return (
     <header className="sticky top-0 z-50 border-b border-line bg-white/95 backdrop-blur">
-      <div className="container-page relative flex h-20 items-center justify-between gap-6">
+      <div className="container-page relative flex h-20 items-center justify-between gap-4 xl:gap-6">
         <Logo lang={lang} />
         <HeaderNav lang={lang} items={headerNav[lang]} />
       </div>

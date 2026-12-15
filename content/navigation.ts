@@ -5,7 +5,7 @@ export type NavItem = {
   href: string;
 };
 
-export type FooterColumn = { title: string; links: NavItem[] };
+type FooterColumn = { title: string; links: NavItem[] };
 
 export const headerNav: Record<Locale, NavItem[]> = {
   de: [

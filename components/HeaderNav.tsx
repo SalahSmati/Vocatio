@@ -32,8 +32,8 @@ export function HeaderNav({ lang, items }: HeaderNavProps) {
 
   return (
     <>
-      <div className="hidden items-center gap-6 lg:flex">
-        <nav aria-label={ui[lang].mainNav} className="flex items-center gap-6">
+      <div className="hidden items-center gap-4 lg:flex xl:gap-6">
+        <nav aria-label={ui[lang].mainNav} className="flex items-center gap-4 xl:gap-6">
           {items
             .filter((item) => item.href !== "/kontakt")
             .map((item) => (
@@ -41,7 +41,7 @@ export function HeaderNav({ lang, items }: HeaderNavProps) {
                 key={item.href}
                 href={localizeHref(lang, item.href)}
                 className={[
-                  "text-sm font-medium text-navy transition-colors hover:text-navy-700",
+                  "whitespace-nowrap text-sm font-medium text-navy transition-colors hover:text-navy-700",
                   isActive(item.href) ? "underline decoration-gold decoration-2 underline-offset-8" : "",
                 ]
                   .filter(Boolean)
@@ -51,7 +51,7 @@ export function HeaderNav({ lang, items }: HeaderNavProps) {
                 {item.label}
               </Link>
             ))}
-          <Link href={localizeHref(lang, "/kontakt")} className="btn-primary ml-2 px-5 py-2.5">
+          <Link href={localizeHref(lang, "/kontakt")} className="btn-primary whitespace-nowrap px-5 py-2.5 xl:ml-2">
             {ui[lang].contact}
           </Link>
         </nav>

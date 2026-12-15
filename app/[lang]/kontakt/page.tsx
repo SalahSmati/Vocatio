@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import { kontakt as content } from "@/content/kontakt";
-import { ui } from "@/content/ui";
 import { Hero } from "@/components/Hero";
 import { IconRow } from "@/components/IconRow";
 import { Section } from "@/components/Section";
 import { ContactForm } from "@/components/ContactForm";
-import { Placeholder } from "@/components/Placeholder";
+import { PlaceholderText } from "@/components/PlaceholderText";
 import { ClaimBox } from "@/components/ClaimBox";
 import { pageMetadata, resolveLang } from "@/lib/i18n";
 
@@ -19,7 +18,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function KontaktPage({ params }: Props) {
   const lang = await resolveLang(params);
   const kontakt = content[lang];
-  const placeholderTitle = ui[lang].placeholderTitle;
   const directRows = [
     [kontakt.direct.emailLabel, kontakt.direct.email],
     [kontakt.direct.phoneLabel, kontakt.direct.phone],
@@ -71,7 +69,7 @@ export default async function KontaktPage({ params }: Props) {
             <div className="mt-4 space-y-2">
               {directRows.map(([label, value]) => (
                 <p key={label} className="text-muted">
-                  {label}: <Placeholder value={value} title={placeholderTitle} />
+                  {label}: <PlaceholderText value={value} lang={lang} />
                 </p>
               ))}
             </div>

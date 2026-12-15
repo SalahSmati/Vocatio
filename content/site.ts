@@ -4,8 +4,9 @@ export const site = {
   name: "VOCATIO",
   owner: "Michael Franke",
   year: 2026,
-  url: "https://vocatio.smatisalah.pro",
-} as const;
+  /** Absolute base URL for canonical links, hreflang, sitemap and robots. Set SITE_URL at build time for the live domain. */
+  url: (process.env.SITE_URL || "https://vocatio.smatisalah.pro").replace(/\/$/, ""),
+};
 
 const siteTextDe = {
   claim: "Kommunikation. Karriere. Verbindung.",

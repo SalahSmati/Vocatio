@@ -15,6 +15,11 @@ type IconRowProps = {
   numbered?: boolean;
 };
 
+// Soft-hyphen hints for long German compounds, so narrow columns break them
+// like the mockup ("Unternehmens-/kommunikation") even without a hyphenation dictionary.
+const compoundStems = /(Unternehmens|Kommunikations|Bewerbungs|Vorstellungs|Personal)(?=[a-zäöü]{6,})/g;
+const withBreakHints = (label: string) => label.replace(compoundStems, "$1\u00AD");
+
 const lgCols: Record<number, string> = {
   1: "lg:grid-cols-1",
   2: "lg:grid-cols-2",
@@ -47,20 +52,22 @@ export function IconRow({ heading, items, numbered = false }: IconRowProps) {
           {items.map((item, index) => {
             const Icon = item.icon;
             return (
-              <li key={`${item.label}-${item.href}`} className="relative min-w-0 [overflow-wrap:anywhere]">
+              <li key={`${item.label}-${item.href}`} className="relative min-w-0 break-words">
                 <LocaleLink href={item.href} className="group flex flex-col items-center gap-3 text-center">
                   {numbered ? (
                     <span className="flex h-10 w-10 items-center justify-center rounded-full border-2 border-white bg-navy font-heading text-sm font-semibold text-white shadow-[0_0_0_1px_var(--color-line)] transition-colors group-hover:bg-navy-700">
                       {index + 1}
                     </span>
                   ) : (
-                    <Icon
-                      className="h-9 w-9 text-navy transition-colors group-hover:text-gold-600"
-                      strokeWidth={1.4}
-                      aria-hidden="true"
-                    />
+                    <span className="flex h-14 w-14 items-center justify-center rounded-full bg-surface transition-colors group-hover:bg-gold/15">
+                      <Icon
+                        className="h-7 w-7 text-navy transition-colors group-hover:text-gold-600"
+                        strokeWidth={1.5}
+                        aria-hidden="true"
+                      />
+                    </span>
                   )}
-                  <span className="text-sm font-semibold text-navy">{item.label}</span>
+                  <span className="text-sm font-semibold text-navy">{withBreakHints(item.label)}</span>
                   {item.description ? <span className="max-w-[16rem] text-sm text-muted">{item.description}</span> : null}
                 </LocaleLink>
               </li>
