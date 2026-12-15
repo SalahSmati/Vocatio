@@ -6,6 +6,8 @@ const nextConfig: NextConfig = {
   // Playwright uses http://127.0.0.1:3100; allow its HMR connection in dev.
   allowedDevOrigins: ["127.0.0.1"],
   poweredByHeader: false,
+  // Hide the idle Next.js "N" badge in dev; errors still show when they occur.
+  devIndicators: false,
   async headers() {
     return [
       {
