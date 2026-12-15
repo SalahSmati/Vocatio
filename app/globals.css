@@ -16,10 +16,10 @@
 
 @layer base {
   html { scroll-behavior: smooth; }
-  body { @apply bg-white font-sans text-ink antialiased; }
-  h1, h2, h3 { @apply font-heading text-navy text-balance; }
-  h1 { font-size: clamp(2rem, 1.4rem + 2.5vw, 3.25rem); line-height: 1.15; font-weight: 700; }
-  h2 { font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.125rem); line-height: 1.25; font-weight: 700; }
+  body { @apply bg-white font-sans text-ink antialiased; overflow-wrap: break-word; hyphens: auto; }
+  h1, h2, h3 { @apply font-heading text-navy text-balance; overflow-wrap: anywhere; }
+  h1 { font-size: clamp(1.75rem, 1.2rem + 2.6vw, 3.25rem); line-height: 1.15; font-weight: 700; }
+  h2 { font-size: clamp(1.375rem, 1.1rem + 1.3vw, 2.125rem); line-height: 1.25; font-weight: 700; }
   h3 { font-size: 1.25rem; line-height: 1.35; font-weight: 600; }
   p, li { line-height: 1.7; }
   :focus-visible { outline: 3px solid var(--color-gold); outline-offset: 2px; }
@@ -32,6 +32,7 @@
   .btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 font-semibold transition-colors; }
   .btn-primary { @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 font-semibold transition-colors bg-gold text-navy hover:bg-gold-600; }
   .btn-secondary { @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 font-semibold transition-colors border border-line bg-white text-navy hover:bg-surface; }
-  .card { @apply rounded-[var(--radius-card)] border border-line bg-white p-6; }
-  .claim { @apply rounded-[var(--radius-card)] border-l-4 border-gold bg-surface p-6 font-heading text-lg font-semibold text-navy; }
+  .btn-light { @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 font-semibold transition-colors bg-white text-navy shadow-[0_2px_10px_rgba(9,39,81,0.12)] hover:bg-surface; }
+  .card { @apply min-w-0 rounded-[var(--radius-card)] border border-line bg-white p-6; }
+  .claim { @apply rounded-[var(--radius-card)] bg-navy px-6 py-7 text-center font-heading text-lg font-semibold leading-snug text-white text-balance sm:px-10 sm:text-xl; }
 }

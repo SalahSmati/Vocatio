@@ -1,23 +1,29 @@
 "use client";
 
 import { useActionState, useState } from "react";
-import { submitContactForm } from "@/app/kontakt/actions";
+import Link from "next/link";
+import { submitContactForm } from "@/app/[lang]/kontakt/actions";
 import { initialContactFormState } from "@/lib/contact";
-import { ui } from "@/content/ui";
+import { ui as uiText } from "@/content/ui";
+import { contactInterestOptions } from "@/content/site";
+import { localizeHref, type Locale } from "@/lib/i18n";
 
 type ContactFormProps = {
+  lang: Locale;
   submitLabel: string;
-  interestOptions: readonly string[];
-  privacyHref: string;
 };
 
-export function ContactForm({ submitLabel, interestOptions, privacyHref }: ContactFormProps) {
+export function ContactForm({ lang, submitLabel }: ContactFormProps) {
+  const ui = uiText[lang];
+  const interestOptions = contactInterestOptions[lang];
+  const privacyHref = localizeHref(lang, "/datenschutz");
   const [state, formAction, pending] = useActionState(submitContactForm, initialContactFormState);
   const [interest, setInterest] = useState<string>(state.values?.interest ?? interestOptions[0] ?? "");
   const errors = state.errors ?? {};
 
   return (
     <form action={formAction} className="card space-y-6" noValidate>
+      <input type="hidden" name="lang" value={lang} />
       <div>
         <label htmlFor="name" className="block text-sm font-medium text-navy">{ui.form.name}</label>
         <input
@@ -116,7 +122,7 @@ export function ContactForm({ submitLabel, interestOptions, privacyHref }: Conta
         />
         <label htmlFor="privacy" className="text-sm text-muted">
           {ui.form.privacyBefore}
-          <a href={privacyHref} className="text-navy underline decoration-gold">{ui.form.privacyLink}</a>
+          <Link href={privacyHref} className="text-navy underline decoration-gold">{ui.form.privacyLink}</Link>
           {ui.form.privacyAfter}
         </label>
       </div>

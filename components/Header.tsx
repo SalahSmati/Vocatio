@@ -3,10 +3,11 @@ import Link from "next/link";
 import { headerNav } from "@/content/navigation";
 import { ui } from "@/content/ui";
 import { HeaderNav } from "@/components/HeaderNav";
+import { localizeHref, type Locale } from "@/lib/i18n";
 
-function Logo() {
+function Logo({ lang }: { lang: Locale }) {
   return (
-    <Link href="/" className="flex items-center" aria-label={ui.homeLogo}>
+    <Link href={localizeHref(lang, "/")} className="flex items-center" aria-label={ui[lang].homeLogo}>
       <Image
         src="/images/logo-short.png"
         alt="VOCATIO"
@@ -27,12 +28,12 @@ function Logo() {
   );
 }
 
-export function Header() {
+export function Header({ lang }: { lang: Locale }) {
   return (
     <header className="sticky top-0 z-50 border-b border-line bg-white/95 backdrop-blur">
       <div className="container-page relative flex h-20 items-center justify-between gap-6">
-        <Logo />
-        <HeaderNav items={headerNav} contactLabel="Kontakt" />
+        <Logo lang={lang} />
+        <HeaderNav lang={lang} items={headerNav[lang]} />
       </div>
     </header>
   );

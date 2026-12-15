@@ -4,6 +4,13 @@ import { setSmtpServer } from "./smtp-state";
 export default async function globalSetup() {
   const server = new SMTPServer({
     authOptional: true,
+    // Local mock only: smtp-server's bundled self-signed certificate has expired,
+    // so skip the STARTTLS upgrade instead of failing every send.
+    disabledCommands: ["STARTTLS"],
+    allowInsecureAuth: true,
+    onAuth(auth, _session, callback) {
+      callback(null, { user: auth.username });
+    },
     onData(stream, _session, callback) {
       let data = "";
       stream.on("data", (chunk: Buffer) => {

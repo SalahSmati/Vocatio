@@ -1,9 +1,10 @@
 import type { MetadataRoute } from "next";
 import { site } from "@/content/site";
+import { locales } from "@/lib/i18n";
 
 export default function robots(): MetadataRoute.Robots {
   return {
-    rules: { userAgent: "*", allow: "/", disallow: "/kontakt" },
+    rules: { userAgent: "*", allow: "/", disallow: locales.map((lang) => `/${lang}/kontakt`) },
     sitemap: `${site.url}/sitemap.xml`,
   };
 }

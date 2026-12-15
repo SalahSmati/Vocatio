@@ -3,6 +3,7 @@ type TimelineItem = {
   title: string;
   paragraphs?: readonly string[];
   items?: readonly string[];
+  afterItems?: readonly string[];
 };
 
 type TimelineProps = {
@@ -30,6 +31,11 @@ export function Timeline({ items }: TimelineProps) {
               ))}
             </ul>
           ) : null}
+          {item.afterItems?.map((paragraph) => (
+            <p key={paragraph} className="mt-3 text-muted">
+              {paragraph}
+            </p>
+          ))}
         </li>
       ))}
     </ol>

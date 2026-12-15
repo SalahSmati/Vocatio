@@ -1,10 +1,11 @@
 type PlaceholderProps = {
   value: string;
+  title: string;
   as?: "span" | "div";
   className?: string;
 };
 
-export function Placeholder({ value, as = "span", className = "" }: PlaceholderProps) {
+export function Placeholder({ value, title, as = "span", className = "" }: PlaceholderProps) {
   const Tag = as;
 
   return (
@@ -15,7 +16,7 @@ export function Placeholder({ value, as = "span", className = "" }: PlaceholderP
       ]
         .filter(Boolean)
         .join(" ")}
-      title="Platzhalter – vor Veröffentlichung durch echte Angabe ersetzen"
+      title={title}
     >
       {value}
     </Tag>

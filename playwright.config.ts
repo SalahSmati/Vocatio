@@ -6,6 +6,9 @@ export default defineConfig({
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 1 : 0,
   reporter: "list",
+  // The dev server compiles each route on first request; give cold pages time.
+  timeout: 90_000,
+  expect: { timeout: 20_000 },
   globalSetup: "./tests/global-setup.ts",
   globalTeardown: "./tests/global-teardown.ts",
   use: {
@@ -19,6 +22,7 @@ export default defineConfig({
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,
     env: {
+      NEXT_DIST_DIR: ".next-test",
       SMTP_HOST: "127.0.0.1",
       SMTP_PORT: "2525",
       SMTP_USER: "test@vocatio.local",

@@ -6,14 +6,16 @@ import { useEffect, useState } from "react";
 import type { NavItem } from "@/content/navigation";
 import { ui } from "@/content/ui";
 import { MobileNav } from "@/components/MobileNav";
+import { LanguageSwitcher } from "@/components/LanguageSwitcher";
+import { localizeHref, stripLocale, type Locale } from "@/lib/i18n";
 
 type HeaderNavProps = {
+  lang: Locale;
   items: NavItem[];
-  contactLabel: string;
 };
 
-export function HeaderNav({ items, contactLabel }: HeaderNavProps) {
-  const pathname = usePathname();
+export function HeaderNav({ lang, items }: HeaderNavProps) {
+  const pathname = stripLocale(usePathname());
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
@@ -30,30 +32,34 @@ export function HeaderNav({ items, contactLabel }: HeaderNavProps) {
 
   return (
     <>
-      <nav aria-label={ui.mainNav} className="hidden items-center gap-6 lg:flex">
-        {items
-          .filter((item) => item.href !== "/kontakt")
-          .map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className={[
-                "text-sm font-medium text-navy transition-colors hover:text-navy-700",
-                isActive(item.href) ? "underline decoration-gold decoration-2 underline-offset-8" : "",
-              ]
-                .filter(Boolean)
-                .join(" ")}
-              aria-current={isActive(item.href) ? "page" : undefined}
-            >
-              {item.label}
-            </Link>
-          ))}
-        <Link href="/kontakt" className="btn-primary ml-2 px-5 py-2.5">
-          {contactLabel}
-        </Link>
-      </nav>
+      <div className="hidden items-center gap-6 lg:flex">
+        <nav aria-label={ui[lang].mainNav} className="flex items-center gap-6">
+          {items
+            .filter((item) => item.href !== "/kontakt")
+            .map((item) => (
+              <Link
+                key={item.href}
+                href={localizeHref(lang, item.href)}
+                className={[
+                  "text-sm font-medium text-navy transition-colors hover:text-navy-700",
+                  isActive(item.href) ? "underline decoration-gold decoration-2 underline-offset-8" : "",
+                ]
+                  .filter(Boolean)
+                  .join(" ")}
+                aria-current={isActive(item.href) ? "page" : undefined}
+              >
+                {item.label}
+              </Link>
+            ))}
+          <Link href={localizeHref(lang, "/kontakt")} className="btn-primary ml-2 px-5 py-2.5">
+            {ui[lang].contact}
+          </Link>
+        </nav>
+        <LanguageSwitcher lang={lang} />
+      </div>
 
       <MobileNav
+        lang={lang}
         items={items}
         open={open}
         onToggle={() => setOpen((value) => !value)}
