@@ -1,11 +1,27 @@
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { business } from "@/content/business";
 import { parsePlaceholders, resolvePlaceholder } from "@/lib/placeholders";
 
-const empty = structuredClone(business);
+// Tests use their own owner data, independent of what is filled in content/business.ts.
+const original = structuredClone(business);
+const empty: typeof business = {
+  street: "",
+  postcodeCity: "",
+  email: "",
+  phone: "",
+  legalForm: "",
+  vatId: "",
+  consumerDispute: { de: "", en: "" },
+  privacyServices: { de: "", en: "" },
+  privacyDate: { de: "", en: "" },
+};
+
+beforeEach(() => {
+  Object.assign(business, structuredClone(empty));
+});
 
 afterEach(() => {
-  Object.assign(business, structuredClone(empty));
+  Object.assign(business, structuredClone(original));
 });
 
 describe("parsePlaceholders", () => {
