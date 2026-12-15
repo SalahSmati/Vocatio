@@ -2,7 +2,8 @@
 
 import { headers } from "next/headers";
 import nodemailer from "nodemailer";
-import { contactInterestOptions } from "@/content/site";
+import { contactInterestOptions, site } from "@/content/site";
+import { renderContactEmail } from "@/lib/contact-email";
 import { contactMessages, initialContactFormState, type ContactFormState } from "@/lib/contact";
 import { getContactSchema } from "@/lib/contact-schema";
 import { clientIp, createMemoryRateLimiter } from "@/lib/rate-limit";
@@ -72,16 +73,16 @@ export async function submitContactForm(
   const interestIndex = (contactInterestOptions[lang] as readonly string[]).indexOf(interest);
   const interestDe = contactInterestOptions.de[interestIndex] ?? interest;
 
-  const body = [
-    `Name: ${name}`,
-    `Unternehmen: ${company || "-"}`,
-    `E-Mail: ${email}`,
-    `Telefon: ${phone || "-"}`,
-    `Interesse: ${interestDe}`,
-    `Sprache: ${lang.toUpperCase()}`,
-    "",
+  const mail = renderContactEmail({
+    name,
+    company,
+    email,
+    phone,
+    interest: interestDe,
     message,
-  ].join("\n");
+    lang,
+    siteUrl: site.url,
+  });
 
   try {
     const transport = nodemailer.createTransport({
@@ -96,8 +97,9 @@ export async function submitContactForm(
       from: SMTP_FROM || SMTP_USER,
       to: CONTACT_TO,
       replyTo: email,
-      subject: `Kontaktformular: ${interestDe}`,
-      text: body,
+      subject: mail.subject,
+      text: mail.text,
+      html: mail.html,
     });
 
     return { status: "success", message: m.success };
